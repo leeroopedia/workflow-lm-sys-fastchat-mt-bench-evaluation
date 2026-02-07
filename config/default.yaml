@@ -1,0 +1,46 @@
+# MT-Bench Evaluation Configuration
+# ==================================
+
+# Benchmark settings
+bench_name: "mt_bench"
+question_file: "data/mt_bench/question.jsonl"
+judge_prompts_file: "data/judge_prompts.jsonl"
+
+# Answer generation settings
+generation:
+  max_new_tokens: 1024
+  num_choices: 1
+  num_gpus_per_model: 1
+  num_gpus_total: 1
+  dtype: null  # auto-detect; options: float32, float16, bfloat16
+  revision: "main"
+
+# Category-specific sampling temperatures
+temperature:
+  writing: 0.7
+  roleplay: 0.7
+  extraction: 0.0
+  math: 0.0
+  coding: 0.0
+  reasoning: 0.0
+  stem: 0.1
+  humanities: 0.1
+
+# Judgment settings
+judgment:
+  judge_model: "gpt-4"
+  baseline_model: "gpt-3.5-turbo"
+  mode: "single"  # options: single, pairwise-baseline, pairwise-all
+  parallel: 1     # concurrent API calls for judging
+
+# API settings
+api:
+  max_retry: 16
+  retry_sleep: 10
+  openai_api_base: null  # override OpenAI API base URL
+
+# Categories requiring reference answers for judging
+reference_categories:
+  - "math"
+  - "reasoning"
+  - "coding"
